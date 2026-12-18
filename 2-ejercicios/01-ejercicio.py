@@ -1,7 +1,7 @@
 # Calculadora
 """
 Escribe un programa que contenga dos variables integer
-y ejecute operaciones aritmetocas con ellos.
+y ejecute operaciones aritméticas con ellos.
 - input => variables x e y
 - operaciones
 - output => resultados
@@ -21,3 +21,15 @@ print("Resultado suma: ", resultado1)
 print("Resultado resta: ", resultado2)
 print("Resultado multiplicación: ", resultado3)
 print("Resultado división: ", resultado4)
+valor = bool(1)
+print(valor)
+numero = int("10")
+print(numero * 2)
+nombre = "Juan"
+
+edad = 30
+
+print("Hola,", nombre, "tenés", edad, "años.")
+edad = "25"
+
+print(int(edad) + 5)

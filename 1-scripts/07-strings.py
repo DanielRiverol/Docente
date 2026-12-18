@@ -34,7 +34,7 @@ cadena_unida = " - ".join(nombres)
 print(cadena_unida)  # Ana - Luis - Sofía
 
 
-# buccles
+# bucles
 # Contar la cantidad de vocales en una frase
 frase = "Programar en Python es divertido"
 contador_vocales = 0

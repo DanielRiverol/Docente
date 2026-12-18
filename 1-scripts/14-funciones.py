@@ -73,3 +73,45 @@ lista2 = [1, 3, 5, 7, 9]
 par_encontrado = buscar_numero_par(lista2)
 print(f"El primer par es: {par_encontrado}")
 # Resultado: El primer par es: None
+
+
+def calcular(lista):
+    minimo = min(lista)
+    maximo = max(lista)
+    promedio = sum(lista) / len(lista)
+
+    return minimo, maximo, promedio
+
+
+mn, mx, prom = calcular([10, 20, 30, 40])
+
+print(mn)
+print(mx)
+print(prom)
+resultados= calcular([10, 20, 30, 40])
+print(resultados[0])
+print(resultados[1])
+print(resultados[2])
+
+
+def calcular_total(precio, cant, descuento=0):
+    # 1. Calculamos el descuento sobre el precio base
+    """
+    Recibe precio,cantidad. descuento es un parametro por defecto igual a 0.
+    @params:precio, cant, descuento = 0
+
+    Calcula el total aplicando el porcentaje del descuento al precio final
+    """
+    precio_rebajado = precio - (precio * (descuento / 100))
+
+    # 2. Multiplicamos el precio ya rebajado por la cantidad
+    total = precio_rebajado * cant
+
+    # 3. Devolvemos el resultado hacia afuera
+    return total
+
+
+print(calcular_total(1200,3))
+print(calcular_total(1200,3,10))
+print(calcular_total(precio=1200,descuento=3,cant=10))
+help(calcular_total)

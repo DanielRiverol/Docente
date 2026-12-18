@@ -1,12 +1,7 @@
 import flet as ft
 import sqlite3
-import os
 
-# --- 1. CONFIGURACIÓN DE BASE DE DATOS ---
-ruta_documentos = os.path.expanduser("~/Documents")
-DB_FILE = os.path.join(ruta_documentos, "instituto_flet.db")
-
-
+DB_FILE='./instituto_flet.db'
 def obtener_conexion():
     return sqlite3.connect(DB_FILE)
 
@@ -15,8 +10,7 @@ def inicializar_bd():
     try:
         with obtener_conexion() as conn:
             cursor = conn.cursor()
-            cursor.execute(
-                """
+            cursor.execute("""
             CREATE TABLE IF NOT EXISTS alumnos (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nombre TEXT NOT NULL,
@@ -25,8 +19,7 @@ def inicializar_bd():
                 curso TEXT NOT NULL,
                 email TEXT UNIQUE CHECK (email LIKE '%@%')
             )
-            """
-            )
+            """)
     except sqlite3.Error as e:
         print(f"Error inicializando BD: {e}")
 
@@ -94,18 +87,20 @@ def db_eliminar(id_alumno):
 def main(page: ft.Page):
     page.title = "Gestión Instituto"
     page.theme_mode = ft.ThemeMode.LIGHT
-    page.window_width = 950
-    page.window_height = 750
+
+    page.window.width = 950
+    page.window.height = 750
     page.scroll = "adaptive"
 
     inicializar_bd()
 
     def mostrar_mensaje(texto, color=ft.Colors.GREEN):
-        page.snack_bar = ft.SnackBar(ft.Text(texto), bgcolor=color)
-        page.snack_bar.open = True
+        # CORRECCIÓN: Uso de overlays para inyectar el SnackBar de forma segura
+        snack = ft.SnackBar(content=ft.Text(texto), bgcolor=color, open=True)
+        page.overlay.append(snack)
         page.update()
 
-    # --- Funciones de Eventos (Definidas antes de usarlas) ---
+    # --- Funciones de Eventos ---
 
     def cargar_tabla(datos_filtrados=None):
         tabla.rows.clear()
@@ -186,6 +181,7 @@ def main(page: ft.Page):
             txt_edad.value = ""
             txt_curso.value = ""
             txt_email.value = ""
+            page.update()
             cargar_tabla()
         else:
             mostrar_mensaje(mensaje, ft.Colors.RED)
@@ -199,6 +195,7 @@ def main(page: ft.Page):
             if exito:
                 mostrar_mensaje(mensaje, ft.Colors.ORANGE)
                 txt_id_eliminar.value = ""
+                page.update()
                 cargar_tabla()
             else:
                 mostrar_mensaje(mensaje, ft.Colors.RED)
@@ -218,9 +215,6 @@ def main(page: ft.Page):
         label="ID a Eliminar", width=120, keyboard_type=ft.KeyboardType.NUMBER
     )
 
-    # --- CAMBIO AQUÍ: Campo de búsqueda limpio ---
-    # 1. Quitamos suffix_icon=ft.Icons.SEARCH
-    # 2. Agregamos on_submit=click_buscar (Para buscar al dar Enter)
     txt_buscar = ft.TextField(
         label="Buscar por Nombre o Apellido", expand=True, on_submit=click_buscar
     )
@@ -250,16 +244,18 @@ def main(page: ft.Page):
                     ft.Text("Registrar Nuevo Alumno", weight="bold"),
                     ft.Row([txt_nombre, txt_apellido, txt_edad]),
                     ft.Row([txt_curso, txt_email]),
-                    ft.ElevatedButton(
-                        "Guardar Alumno",
+                    ft.Button(
+                        content=ft.Text("Guardar Alumno"),
                         on_click=click_registrar,
-                        bgcolor=ft.Colors.BLUE,
-                        color=ft.Colors.WHITE,
+                        style=ft.ButtonStyle(
+                            bgcolor=ft.Colors.BLUE,
+                            color=ft.Colors.WHITE,
+                        ),
                     ),
                 ]
             ),
             padding=10,
-            border=ft.border.all(1, ft.Colors.GREY_300),
+            bgcolor=ft.Colors.GREY_50,
             border_radius=10,
         ),
         ft.Divider(),
@@ -273,7 +269,6 @@ def main(page: ft.Page):
                         ft.Row(
                             [
                                 txt_buscar,
-                                # El botón se mantiene aquí, pero la caja de texto ya no tiene icono repetido
                                 ft.IconButton(
                                     icon=ft.Icons.SEARCH,
                                     on_click=click_buscar,
@@ -297,11 +292,13 @@ def main(page: ft.Page):
                         ft.Row(
                             [
                                 txt_id_eliminar,
-                                ft.ElevatedButton(
-                                    "Borrar",
+                                ft.Button(
+                                    content=ft.Text("Borrar"),
                                     on_click=click_eliminar,
-                                    bgcolor=ft.Colors.RED,
-                                    color=ft.Colors.WHITE,
+                                    style=ft.ButtonStyle(
+                                        bgcolor=ft.Colors.RED,
+                                        color=ft.Colors.WHITE,
+                                    ),
                                 ),
                             ]
                         ),
@@ -319,4 +316,5 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.app(target=main)
+    ft.run(main)
+

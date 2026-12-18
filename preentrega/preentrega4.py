@@ -159,3 +159,65 @@ while True:
     # ---------------------------------
     else:
         print("\n❌ Opción no válida. Por favor, ingresa un número del 1 al 5.")
+
+
+# Lista inicializada con datos de prueba
+productos = [
+    ["Laptop Dell", "Electrónica", 850],
+    ["Silla de Escritorio", "Muebles", 120],
+    ["Cafetera Automática", "Electrodomésticos", 65],
+    ["Monitor 24 pulgadas", "Electrónica", 150],
+]
+
+while True:
+    print("\n" + "=" * 40)
+    print("      SISTEMA BÁSICO DE PRODUCTOS")
+    print("=" * 40)
+    print("1. Agregar | 2. Mostrar | 3. Buscar | 4. Eliminar | 5. Salir")
+    opcion = input("Elige una opción (1-5): ")
+
+    # 1. AGREGAR
+    if opcion == "1":
+        nombre = input("Nombre del producto: ")
+        categoria = input("Categoría: ")
+        precio = int(input("Precio (sin centavos): "))  # Asumimos ingreso válido
+        productos.append([nombre, categoria, precio])
+        print(f"✅ Producto '{nombre}' agregado.")
+
+    # 2. MOSTRAR
+    elif opcion == "2":
+        print("\n--- PRODUCTOS REGISTRADOS ---")
+        # enumerate nos da el índice (i) y el producto (p) al mismo tiempo
+        for i, p in enumerate(productos):
+            print(f"{i + 1}. {p[0]} | {p[1]} | ${p[2]}")
+
+    # 3. BUSCAR
+    elif opcion == "3":
+        termino = input("\nBuscar producto: ").lower()
+        print("Resultados:")
+        for p in productos:
+            if termino in p[0].lower():
+                print(f"- {p[0]} | {p[1]} | ${p[2]}")
+
+    # 4. ELIMINAR
+    elif opcion == "4":
+        print("\n--- ELIMINAR PRODUCTO ---")
+        for i, p in enumerate(productos):
+            print(f"{i + 1}. {p[0]} | ${p[2]}")
+
+        posicion = int(input("Nro. de producto a eliminar: ")) - 1
+
+        # Validamos que el número exista en la lista
+        if 0 <= posicion < len(productos):
+            eliminado = productos.pop(posicion)
+            print(f"✅ Producto '{eliminado[0]}' eliminado.")
+        else:
+            print("⚠️ Número inválido.")
+
+    # 5. SALIR
+    elif opcion == "5":
+        print("\n👋 ¡Hasta luego!")
+        break
+
+    else:
+        print("\n❌ Opción no válida.")

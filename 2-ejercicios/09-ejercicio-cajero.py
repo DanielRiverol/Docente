@@ -60,7 +60,7 @@
 
 # V2
 '''
-Consigna: Simulación de Cajero Automático 🏦
+Consigna: Simulación de Cajero Automático 
 
 Requisitos de Acceso (PIN)
 

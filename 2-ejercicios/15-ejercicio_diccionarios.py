@@ -12,14 +12,14 @@ divisas = {
     "peso mexicano": {"nombre": "Peso mexicano", "simbolo": "MX$", "codigo": "MXN"},
 }
 
-# busqueda= input('Ingresa el nombre de la divisa para conocer su símbolo: ')
-# for divisa, simbolo in divisas.items():
-#     if divisa == busqueda:
-#         print(f"{divisa.title()}: {simbolo['simbolo']}")
-#         break
-# # el else es sobre el for si no se interrumpe el bucle con un break
-# else:
-#     print('No se encuentra la divisa')
+busqueda= input('Ingresa el nombre de la divisa para conocer su símbolo: ')
+for divisa, simbolo in divisas.items():
+    if divisa == busqueda:
+        print(f"{divisa.title()}: {simbolo['simbolo']}")
+        break
+# el else es sobre el for si no se interrumpe el bucle con un break
+else:
+    print('No se encuentra la divisa')
 # v2
 # Pedimos la búsqueda al usuario
 # busqueda = input('Ingresa el nombre o código de la divisa: ').lower()
@@ -63,19 +63,19 @@ divisas = {
 # if not encontrado:
 #         print(f"\nLo siento, no se encontró ninguna divisa que coincida con '{busqueda}'.")
 # v4
-print("\n--- Buscar una divisa ---")
-busqueda = input("Ingresa el nombre o código de la divisa: ").lower()
+# print("\n--- Buscar una divisa ---")
+# busqueda = input("Ingresa el nombre o código de la divisa: ").lower()
 
-encontrado = False
-for clave, info in divisas.items():
-    # Comprobamos si la búsqueda está en alguno de los 3 valores
-    if any(busqueda in s.lower() for s in [clave, info["nombre"], info["codigo"]]):
-        print("\n--- Divisa Encontrada ---")
-        print(f"Nombre: {info['nombre']}")
-        print(f"Símbolo: {info['simbolo']}")
-        print(f"Código: {info['codigo']}")
-        encontrado = True
-        break
+# encontrado = False
+# for clave, info in divisas.items():
+#     # Comprobamos si la búsqueda está en alguno de los 3 valores
+#     if any(busqueda in s.lower() for s in [clave, info["nombre"], info["codigo"]]):
+#         print("\n--- Divisa Encontrada ---")
+#         print(f"Nombre: {info['nombre']}")
+#         print(f"Símbolo: {info['simbolo']}")
+#         print(f"Código: {info['codigo']}")
+#         encontrado = True
+#         break
 
-if not encontrado:
-    print(f"\nLo siento, no se encontró ninguna divisa que coincida con '{busqueda}'.")
+# if not encontrado:
+#     print(f"\nLo siento, no se encontró ninguna divisa que coincida con '{busqueda}'.")

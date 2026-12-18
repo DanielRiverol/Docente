@@ -1,7 +1,7 @@
 """
 Un avión viaja 395000 metros en 9000 segundos.
 Escribe un programa que calcule la velocidad
-Formula: velocidad= distancia/tiempo
+Formula: velocidad = distancia/tiempo
 """
 
 # input
